@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ground: var(--brand-ground); --color-panel: var(--brand-panel); --color-raised: var(--brand-raised); --color-line: var(--brand-line);
+  --color-ink: var(--brand-ink); --color-soft: var(--brand-soft); --color-action: var(--brand-action); --color-on-action: var(--brand-onAction);
+  --color-price: var(--brand-price); --color-good: var(--brand-good); --color-warn: var(--brand-warn);
+  --font-display: var(--font-rounded); --font-sans: var(--font-body);
+}
+
+@layer base {
+  html { color-scheme: dark; background: var(--brand-ground); scrollbar-color: var(--brand-line) transparent; }
+  body { font-variant-numeric: tabular-nums; }
+  h1, h2 { font-family: var(--font-rounded); font-weight: 800; letter-spacing: -0.01em; text-wrap: balance; }
+  :focus-visible { outline: 2px solid var(--brand-action); outline-offset: 2px; border-radius: 4px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+}
+
+@layer components {
+  .field { @apply h-10 w-full min-w-0 rounded-md border border-line bg-ground px-2.5 text-sm text-ink placeholder:text-soft; }
+  .tab { @apply inline-flex h-10 items-center border-b-2 border-transparent px-1 text-soft hover:text-ink aria-[current=page]:border-action aria-[current=page]:text-ink; }
+
+  .data { @apply w-full border-collapse text-sm; }
+  .data th { @apply border-b border-line px-3 py-2.5 text-left font-medium text-soft; }
+  .data td { @apply border-b border-line/60 px-3 py-2.5 align-middle; }
+  .data tbody tr:hover { @apply bg-panel; }
+  .data .num { @apply md:text-right; }
+
+  /* Rows become cards: the pin on top, the other cells as labelled pairs. */
+  @media (width < 48rem) {
+    .data, .data tbody { display: block; }
+    .data thead { @apply sr-only; }
+    .data tr { @apply mb-3 grid grid-cols-2 gap-x-4 gap-y-2.5 rounded-lg border border-line bg-panel p-3; }
+    .data td { @apply border-0 p-0 text-left; }
+    .data td.wide { grid-column: 1 / -1; }
+    .data td[data-label]::before { content: attr(data-label); @apply block text-xs text-soft; }
+  }
+}

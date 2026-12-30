@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.next/
+dist/
+*.log
+
+# Written by tools on each computer
+.claude/
+*.tsbuildinfo
+next-env.d.ts
+apps/web/AGENTS.md

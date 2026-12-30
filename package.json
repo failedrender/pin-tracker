@@ -1,0 +1,33 @@
+{
+  "name": "pin-tracker",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit && tsc --noEmit -p apps/web",
+    "test": "node --import tsx --test \"packages/*/test/**/*.test.ts\" \"apps/*/test/**/*.test.ts\"",
+    "flow:verify": "tsx packages/flow/scripts/verify-contracts.ts",
+    "flow:check-fixtures": "tsx packages/flow/scripts/check-fixtures.ts",
+    "db:migrate": "tsx --env-file=.env packages/db/scripts/migrate.ts",
+    "indexer": "tsx --env-file=.env apps/indexer/src/main.ts",
+    "rebuild": "tsx --env-file=.env apps/indexer/src/rebuild.ts",
+    "phase2:check": "tsx apps/indexer/scripts/phase2-check.ts",
+    "db:access": "tsx --env-file=.env apps/indexer/scripts/access-check.ts",
+    "live:check": "tsx --env-file=.env apps/indexer/scripts/live-check.ts",
+    "web": "npm run dev -w @pin-tracker/web",
+    "web:build": "npm run build -w @pin-tracker/web"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@types/node": "^22.20.8",
+    "@types/pg": "^8.23.1",
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2"
+  }
+}

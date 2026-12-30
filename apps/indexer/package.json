@@ -1,0 +1,7 @@
+{
+  "name": "@pin-tracker/indexer",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": { "@pin-tracker/db": "*", "@pin-tracker/flow": "*" }
+}
