@@ -2,11 +2,15 @@
 
 A real-time dashboard for [Disney Pinnacle](https://disneypinnacle.com) digital pins. It reads listings, sales and mints straight from the Flow blockchain, stores them in PostgreSQL, and shows them on pages that refresh themselves.
 
+![24-second recording: browsing sales, filtering listings by character, then viewing live mints and capsule pulls](docs/demo.webp)
+
+The recording shows the app running on live data. Full-size screenshots:
+
 ![Marketplace page with the biggest sales, filters and a table of recent sales](docs/marketplace.webp)
 
 ![Mints page with hourly totals and a table of open editions](docs/mints.webp)
 
-There is no public demo. The screenshots are from December 2026, and you can run it yourself with the steps below. I built it with AI-assisted development.
+There is no public demo. The recording and screenshots are from December 2026, and you can run it yourself with the steps below. I built it with AI-assisted development.
 
 ## What it does
 
